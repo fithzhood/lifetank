@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <title>LifeTank</title>
+  <link rel="stylesheet" href="lifetank.css">
+</head>
+<body>
+  <div id="app">
+    <div id="board"></div>
+    <button id="menu-btn" type="button" aria-label="Menu">&#9881;</button>
+    <div id="menu-overlay" class="hidden">
+      <div id="menu-panel">
+        <h2>LifeTank</h2>
+        <div class="menu-section">
+          <label>Players</label>
+          <div class="menu-row" id="menu-players">
+            <button type="button" data-players="2">2</button>
+            <button type="button" data-players="3">3</button>
+            <button type="button" data-players="4">4</button>
+          </div>
+          <div class="menu-dice-row">
+            <label class="dice-toggle-label" for="dice-toggle">
+              <input type="checkbox" id="dice-toggle">
+              <span class="dice-toggle-icon">&#127922;</span>
+              Estrai chi comincia
+            </label>
+          </div>
+        </div>
+        <div class="menu-section">
+          <label>Starting Life</label>
+          <div class="menu-row" id="menu-life">
+            <button type="button" data-life="20">20</button>
+            <button type="button" data-life="30">30</button>
+            <button type="button" data-life="40">40</button>
+          </div>
+          <div class="menu-custom">
+            <input type="number" id="custom-life-input" min="1" max="999" placeholder="Custom">
+            <button type="button" id="custom-life-apply">Set</button>
+          </div>
+        </div>
+        <div class="menu-section menu-timer-section">
+          <label>Game Timer</label>
+          <div id="menu-timer" class="menu-timer" aria-live="polite">00:00:00</div>
+        </div>
+        <div class="menu-actions">
+          <button type="button" id="menu-log-current">Log partita in corso</button>
+          <button type="button" id="menu-log-prev">Log partita precedente</button>
+          <button type="button" id="menu-restart">Restart Game</button>
+          <button type="button" id="menu-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="log-overlay" class="hidden">
+    <div id="log-panel">
+      <div class="log-header">
+        <span class="log-title">Log partita</span>
+        <button type="button" id="log-close">&#10005;</button>
+      </div>
+      <div class="log-tabs">
+        <button type="button" id="log-tab-current" class="log-tab active">In corso</button>
+        <button type="button" id="log-tab-prev" class="log-tab">Precedente</button>
+      </div>
+      <div id="log-list" class="log-list"></div>
+    </div>
+  </div>
+  <div id="safe-area-bar"></div>
+  <script src="lifetank.js"></script>
+</body>
+</html>
