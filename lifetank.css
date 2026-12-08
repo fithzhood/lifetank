@@ -8,7 +8,7 @@
 }
 
 :root {
-  --safe-bar-height: 34px;
+  --safe-bar-height: 0px;
   --font-life: clamp(5rem, 28vmin, 11rem);
   --font-sub-life: clamp(2.2rem, 12vmin, 4.5rem);
   --font-sub-dmg: clamp(2rem, 10vmin, 4rem);
@@ -1455,8 +1455,15 @@ html, body {
 }
 
 .dice-toggle-icon {
-  font-size: 1.25rem;
-  line-height: 1;
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 0;
+  transform: rotate(-8deg);
+}
+
+.dice-toggle-icon .die-svg {
+  filter: none;
 }
 
 /* ========== DICE ROLL VIEW ========== */
@@ -1470,22 +1477,31 @@ html, body {
   gap: 0.3em;
 }
 
-.dice-icon-btn {
-  font-size: clamp(4rem, 22vmin, 9rem);
-  background: none;
-  border: none;
+/* Tutta la metà del giocatore è il bersaglio del tocco */
+.dice-overlay-ready {
   cursor: pointer;
-  line-height: 1;
-  padding: 0.1em 0.2em;
-  border-radius: 0.2em;
-  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
-  transition: transform 0.1s;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
 }
 
-.dice-icon-btn:active {
-  transform: scale(0.86);
+.dice-icon-btn {
+  width: clamp(5rem, 26vmin, 10rem);
+  aspect-ratio: 1;
+  line-height: 0;
+  animation: dice-wobble 2.4s ease-in-out infinite;
+}
+
+.die-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes dice-wobble {
+  0%, 70%, 100% { transform: rotate(-8deg); }
+  78%           { transform: rotate(6deg) scale(1.06); }
+  86%           { transform: rotate(-12deg); }
+  93%           { transform: rotate(-6deg); }
 }
 
 .dice-tap-hint {
@@ -1683,14 +1699,18 @@ html, body {
 .log-type-revive { border-left: 2px solid #8bc34a; }
 .log-type-end    { border-left: 2px solid #ffd54f; }
 
-/* ========== SAFE AREA BAR ========== */
-#safe-area-bar {
+/* ========== BARRA DI STATO (APK) ==========
+   Nell'APK la pagina va da bordo a bordo e la barra di stato le sta sopra,
+   trasparente: la divisione fra i giocatori resta sull'asse dello schermo.
+   Una velatura leggera tiene leggibili ora e icone su qualunque colore. */
+body.capacitor::before {
+  content: '';
   position: fixed;
-  bottom: 0;
+  top: 0;
   left: 0;
   right: 0;
-  height: var(--safe-bar-height);
-  background: #000;
+  height: 44px;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
   z-index: 999;
   pointer-events: none;
 }
