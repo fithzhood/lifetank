@@ -1482,7 +1482,7 @@ html, body {
 }
 
 .dice-icon-btn {
-  width: clamp(5rem, 26vmin, 10rem);
+  width: clamp(7rem, 40vmin, 15rem);
   aspect-ratio: 1;
   line-height: 0;
   animation: dice-wobble 2.4s ease-in-out infinite;
