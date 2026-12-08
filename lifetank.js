@@ -1369,7 +1369,7 @@
 
     if (!rolled) {
       return '<div class="dice-overlay dice-overlay-ready">' +
-        '<div class="dice-icon-btn" data-player="' + idx + '">' + dieSVG(5) + '</div>' +
+        '<div class="dice-icon-btn" data-player="' + idx + '">' + dieImg() + '</div>' +
         '<div class="dice-tap-hint">Tocca per tirare</div>' +
         '</div>';
     }
@@ -1387,25 +1387,9 @@
       '</div>';
   }
 
-  /* Dado vettoriale: resta nitido a qualunque dimensione (l'emoji era una bitmap ingrandita) */
-  var DIE_PIPS = {
-    1: [[50, 50]],
-    2: [[30, 30], [70, 70]],
-    3: [[28, 28], [50, 50], [72, 72]],
-    4: [[30, 30], [70, 30], [30, 70], [70, 70]],
-    5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
-    6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]]
-  };
-
-  function dieSVG(face) {
-    var pips = (DIE_PIPS[face] || DIE_PIPS[5]).map(function (p) {
-      return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8.5"/>';
-    }).join('');
-    return '<svg class="die-svg" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<rect x="4" y="4" width="92" height="92" rx="20" fill="#fdfdfd" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>' +
-      '<rect x="10" y="9" width="80" height="40" rx="16" fill="#fff" opacity="0.7"/>' +
-      '<g fill="#1d1d22">' + pips + '</g>' +
-      '</svg>';
+  /* Dado 3D renderizzato (strumenti/dado-render.py): PNG a 512 px, nitido anche grande */
+  function dieImg() {
+    return '<img class="die-img" src="lifetank-dado.png" alt="" draggable="false">';
   }
 
   /* L'estrazione parte appena il dito tocca un punto qualunque della metà del giocatore:
@@ -1957,7 +1941,7 @@
       document.body.classList.add('capacitor');
     }
     var toggleIcon = document.querySelector('.dice-toggle-icon');
-    if (toggleIcon) toggleIcon.innerHTML = dieSVG(5);
+    if (toggleIcon) toggleIcon.innerHTML = dieImg();
     var saved = loadState();
     if (saved) {
       state.numPlayers = saved.numPlayers;

@@ -1456,13 +1456,12 @@ html, body {
 
 .dice-toggle-icon {
   display: inline-block;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.9rem;
+  height: 1.9rem;
   line-height: 0;
-  transform: rotate(-8deg);
 }
 
-.dice-toggle-icon .die-svg {
+.dice-toggle-icon .die-img {
   filter: none;
 }
 
@@ -1489,19 +1488,19 @@ html, body {
   animation: dice-wobble 2.4s ease-in-out infinite;
 }
 
-.die-svg {
+.die-img {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
 }
 
 @keyframes dice-wobble {
-  0%, 70%, 100% { transform: rotate(-8deg); }
-  78%           { transform: rotate(6deg) scale(1.06); }
-  86%           { transform: rotate(-12deg); }
-  93%           { transform: rotate(-6deg); }
+  0%, 70%, 100% { transform: rotate(0deg); }
+  78%           { transform: rotate(10deg) scale(1.06); }
+  86%           { transform: rotate(-6deg); }
+  93%           { transform: rotate(3deg); }
 }
 
 .dice-tap-hint {
